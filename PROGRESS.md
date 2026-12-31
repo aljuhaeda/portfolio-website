@@ -9,6 +9,8 @@ resolves as the underlying Vercel deployment URL).
 one static HTML page per address). Entries below dated before that describe earlier designs.
 
 ## Done
+- **CV PDFs match the site's figures (2027-01-01).** BreastInsight version 2 (85% malignant recall,
+  77% accuracy, 5-fold cross-validation) and IndoBERT 88 to 90% over two runs, both languages.
 - **Rain street replaces the "Recompiled" design (2027-01-01).** Zul picked it out of four first
   screens. The signs show what was claimed, the puddles what was found; visitors can repaint the
   signs, take a guided walk (1x, 1.5x, 2x), widen the BankruptWatch umbrella, and end at a warung
@@ -189,8 +191,8 @@ site code changed.
 - Not tested on a real phone or in a genuinely old browser (both only imitated), and the rain
   sound was never checked by ear.
 - On a laptop without a graphics card the first screen runs at about 20 frames a second.
-- The CV PDFs still name BreastInsight version 1 (69.2%) and IndoBERT 89.66%; the site says 77%
-  and "88 to 90%". Masters live outside this repo.
+- The CV PDFs in `public/cv/` are made by hand from masters outside this repo, with the phone
+  number removed. Never copy a master in directly: it has the number, and this repo is public.
 - The browser checks (Playwright) are not in the repo; `npm test` only covers data, files and
   old addresses.
 
