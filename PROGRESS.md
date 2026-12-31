@@ -5,7 +5,23 @@ Deployed, production. Live at [aljuhaeda.com](https://aljuhaeda.com)
 (custom domain added 2026-08-15; `portfolioaljuhaeda.vercel.app` still
 resolves as the underlying Vercel deployment URL).
 
+**Current design since 2027-01-01: the rain street** (plain JavaScript in `public/site/`,
+one static HTML page per address). Entries below dated before that describe earlier designs.
+
 ## Done
+- **Rain street replaces the "Recompiled" design (2027-01-01).** Zul picked it out of four first
+  screens. The signs show what was claimed, the puddles what was found; visitors can repaint the
+  signs, take a guided walk (1x, 1.5x, 2x), widen the BankruptWatch umbrella, and end at a warung
+  with contact buttons and a bill of all eight claims.
+  - Real addresses (`/work/bankruptwatch`), old ones redirect, unknown ones are a 404.
+  - Each address has its own title, link preview and plain text for search engines, old browsers
+    and visitors without scripts. The weather goes through `/weather`, cached for 15 minutes.
+  - No React in the browser; gray-matter, lenis, next-mdx-remote and sharp removed.
+  - Figures follow each project's repo, with proof links pinned to a commit. New since the old
+    site: BreastInsight version 2 (77%).
+  - Close-out: an Opus reviewer found four wrong or loose claims (Sport 84.3 was 85.2; the cause of
+    BreastInsight's 87%; "live model" 13%; "had it reviewed"), a 404 that drew real pages, and a
+    lost scroll position. All fixed. Own tests found the Contact menu dead on project pages.
 - Full content rebuild from the Once UI "Magic Portfolio" template: real
   bio, socials, education, skills sourced from the user's own GitHub
   profile README (not invented).
@@ -170,18 +186,18 @@ site code changed.
   completed — the new case study is confirmed live in production.
 
 ## Known issues / honest limitations
-- `/blog` and `/gallery` routes are disabled — no real content exists
-  for either yet, not a bug, just unbuilt.
-- No automated test suite (build/lint only). A change could regress
-  runtime behavior (e.g. the OG route) without a test catching it —
-  this is exactly the class of bug that shipped 3 times during the
-  original deploy.
+- Not tested on a real phone or in a genuinely old browser (both only imitated), and the rain
+  sound was never checked by ear.
+- On a laptop without a graphics card the first screen runs at about 20 frames a second.
+- The CV PDFs still name BreastInsight version 1 (69.2%) and IndoBERT 89.66%; the site says 77%
+  and "88 to 90%". Masters live outside this repo.
+- The browser checks (Playwright) are not in the repo; `npm test` only covers data, files and
+  old addresses.
 
 ## Next up
 - 2026-10-10, shipped (`704f7ca`, `main` == `origin/main`): (1) project cards show "free hosting: may take ~30 s to wake" (EN/ID) next to Streamlit demo links, `ProjectRow.tsx` + i18n; (2) `.github/workflows/wake-streamlit.yml` runs `.github/scripts/wake_streamlit.py` every 6 h and clicks "Yes, get this app back up!" on the 4 Streamlit demos (audit F4). As of 2026-11-03 `gh run list` shows 83 runs since 2026-10-10 (82 scheduled, 1 manual `workflow_dispatch`), all successful. GitHub pauses scheduled runs after 60 days with no repo activity.
 - Candidates (2026-11-03): a school-evote case study after the 18 Nov election (sanitized: no names, PINs or minors' data) and a short cileupTrip one.
-- Candidate: add a minimal smoke test for the `/og` route and blog
-  fallback, given both have broken silently before.
+- Candidate: a ninth building, an SQL analysis of real Bogor rain data (the street has no data-analysis project yet).
 
 ## Verification log (continued)
 - 2026-07-28: added MuslimAll's missing case-study cover screenshot —

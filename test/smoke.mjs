@@ -1,35 +1,36 @@
-// Lightweight tripwires for the failure modes that have shipped broken before.
-// The MDX-actually-renders check is covered by `next build` (it SSGs all 8
-// /work/[slug] pages — a broken body fails the build).
+// Tripwires for what a build does not catch: a figure, picture or old address that no longer matches.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readdirSync, readFileSync } from "node:fs";
-import { join } from "node:path";
-import matter from "gray-matter";
+import { existsSync, readFileSync } from "node:fs";
+await import("../public/site/data.js");
+globalThis.window = globalThis;
+await import("../public/site/umbrella.js");
+const S = globalThis.SITE;
 
-const DIR = join(process.cwd(), "src", "app", "work", "projects");
-
-test("8 case studies, each with frontmatter + a non-empty body", () => {
-  const files = readdirSync(DIR).filter((f) => f.endsWith(".mdx"));
-  assert.equal(files.length, 8, "expected 8 case studies");
-  for (const f of files) {
-    const { data, content } = matter(readFileSync(join(DIR, f), "utf-8"));
-    assert.ok(data.title, `${f}: missing title`);
-    assert.ok(data.summary, `${f}: missing summary`);
-    assert.ok(content.trim().length > 100, `${f}: body too short`);
+test("8 projects, each with a preview picture, proof links and text in both languages", () => {
+  assert.equal(S.projects.length, 8);
+  for (const p of S.projects) {
+    assert.ok(existsSync(`public/img/share-${p.slug}.jpg`), p.slug);
+    assert.ok(p.proof[1].length, p.slug);
+    for (const pair of [p.kind, p.line, p.sign, p.puddle, ...p.now, ...p.body.flat()]) assert.ok(pair.length === 2 && pair.every(Boolean), `${p.slug}: ${pair}`);
   }
 });
 
-test("projects.ts parses, buckets, and covers every slug", async () => {
-  const { getProjects } = await import("../src/lib/projects.ts");
-  const p = getProjects();
-  assert.equal(p.length, 8);
-  assert.ok(p.every((x) => x.bucket && x.meta && x.delta));
-  assert.equal(p.filter((x) => x.bucket === "rework").length, 6);
+test("the umbrella still shows what the shipped model does: 25 of 44 caught, 37 false alarms", () => {
+  assert.equal(RISK.red.length, 44);
+  assert.equal(RISK.red.filter((v) => v > 100).length, 25);
+  assert.equal(RISK.ok.filter((v) => v > 100).length, 37);
 });
 
-test("baseURL is a bare origin (no scheme double-prefix)", async () => {
-  const { baseURL } = await import("../src/lib/content.ts");
-  assert.match(baseURL, /^https:\/\/[^/]+$/);
-  assert.doesNotMatch(baseURL, /https:\/\/https/);
+test("every local file the site names exists", () => {
+  const text = ["data.js", "site.js"].map((f) => readFileSync(`public/site/${f}`, "utf-8")).join();
+  const files = new Set(text.match(/\/(img|cv|paper)\/[\w-]+\.\w+/g));
+  assert.ok(files.size >= 8);
+  for (const f of files) assert.ok(existsSync(`public${f}`), f);
+});
+
+test("old project addresses lead to a project", async () => {
+  const { moved } = await import("../next.config.ts");
+  assert.equal(Object.keys(moved).length, 8);
+  for (const to of Object.values(moved)) assert.ok(S.projects.some((p) => p.slug === to), to);
 });

@@ -1,15 +1,22 @@
 import type { NextConfig } from "next";
 
+// Addresses of the previous design, still out there in search results and shared links.
+export const moved: Record<string, string> = {
+  "alfa-salam-kost-property-management": "alfa-salam-kost",
+  "bankruptwatch-bankruptcy-risk-prediction": "bankruptwatch",
+  "breastinsight-ultrasound-image-classifier": "breastinsight",
+  "indonewsclassifier-indonesian-news-text-classification": "indonewsclassifier",
+  "klasifikasisentimentwitter-hate-speech-classifier": "klasifikasisentimentwitter",
+  "laundrygis-laundry-shop-map-dashboard": "laundrygis",
+  "muslimall-prayer-companion": "muslimall",
+  "shortestpathapp-pathfinding-desktop-tool": "shortestpathapp",
+};
+
 const nextConfig: NextConfig = {
-  images: {
-    formats: ["image/avif", "image/webp"],
-  },
-  // The /og route readFileSync's this TTF at runtime; nft doesn't always trace
-  // a process.cwd()-joined path, and public/ isn't bundled into functions by
-  // default. Force it in — this route class has shipped broken 3× here before.
-  outputFileTracingIncludes: {
-    "/og": ["./public/fonts/InstrumentSerif.ttf"],
-  },
+  redirects: async () => [
+    ...Object.entries(moved).map(([from, to]) => ({ source: `/work/${from}`, destination: `/work/${to}`, permanent: true })),
+    { source: "/og", destination: "/img/share.jpg", permanent: true },
+  ],
 };
 
 export default nextConfig;
