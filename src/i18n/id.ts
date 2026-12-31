@@ -6,7 +6,7 @@ export const id: Dict = {
 
   hero: {
     loader: "mengompilasi ulang rework",
-    eyebrow: "Insinyur Data & ML — Bogor, Indonesia",
+    eyebrow: "Data Analyst · Junior ML — Bogor, Indonesia",
     line1: "Saya periksa",
     line2: "angkanya",
     line3: "sebelum demo.",
@@ -55,9 +55,11 @@ export const id: Dict = {
   },
 
   hire: {
-    kicker: "Terbuka untuk peran data & ML",
+    kicker: "Terbuka untuk peran data analyst & junior ML",
     line: "Jika Anda butuh orang yang memeriksa angkanya sebelum demo — mari bicara.",
     button: "Email saya",
+    cv: "Unduh CV",
+    cvFile: "/cv/Zul_CV_ID.pdf",
   },
 
   work: { title: "Karya", intro: "Setiap proyek, dan apa yang berubah." },

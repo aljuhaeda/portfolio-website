@@ -32,7 +32,8 @@
 
 @media (max-width: 40rem) {
   .hero {
-    padding: 12vh 5vw 8vh;
+    padding: max(12vh, 6.5rem) 5vw 8vh;
+    --step-odo: min(11vw, 3rem); /* keep the stat smaller than the headline */
   }
   .eyebrow {
     font-size: 0.62rem;
@@ -40,7 +41,7 @@
     white-space: normal;
   }
   .headline {
-    font-size: clamp(1.55rem, 5.2vw, 2.4rem);
+    font-size: min(13vw, 4.4rem);
     text-wrap: pretty;
     overflow-wrap: anywhere;
   }

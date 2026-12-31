@@ -15,7 +15,7 @@ export const person = {
   get name() {
     return `${this.firstName} ${this.lastName}`;
   },
-  role: "Data & Machine Learning Engineer",
+  role: "Data Analyst · Junior ML",
   avatar: "/images/avatar.jpg",
   email: "aljuhaeda@gmail.com",
   locationLabel: "Bogor, Indonesia",
@@ -57,10 +57,10 @@ export const skills = [
   },
   {
     title: "Data & Analytics",
-    detail: "Pandas, NumPy, Matplotlib, Google Analytics 4, SEMrush.",
+    detail: "SQL, Pandas, NumPy, Matplotlib, Google Analytics 4, SEMrush.",
   },
   {
     title: "Cloud & Tools",
-    detail: "GCP, AWS (GenAI foundations), Docker, Git.",
+    detail: "GCP, AWS (GenAI foundations), Supabase, Docker, Git.",
   },
 ];

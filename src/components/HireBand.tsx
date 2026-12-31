@@ -10,6 +10,9 @@ export function HireBand({ t }: { t: Dict["hire"] }) {
       <a className={styles.button} href={`mailto:${person.email}`}>
         {t.button} →
       </a>
+      <a className={styles.button} href={t.cvFile} download>
+        {t.cv} ↓
+      </a>
     </section>
   );
 }

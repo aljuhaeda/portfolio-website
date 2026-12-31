@@ -60,7 +60,7 @@ const EXTRAS: Record<string, Extra> = {
     },
   },
   "indonewsclassifier-indonesian-news-text-classification": {
-    bucket: "rework", meta: "rework", order: 5, linkKind: "demo",
+    bucket: "rework", meta: "rework", order: 0, linkKind: "demo",
     delta: {
       remove: ["reported only the flattering accuracy"],
       add: ["accuracy + macro-F1 for both models", "TF-IDF 82.8/.80 · IndoBERT 89.7/.87", "fixed an empty-input crash"],
@@ -84,7 +84,7 @@ const EXTRAS: Record<string, Extra> = {
     bucket: "shipped", meta: "ship", order: 8, linkKind: "site",
     delta: {
       remove: [],
-      add: ["live, real tenant & finance data", "Supabase RLS enforced per staff role"],
+      add: ["public site + staff dashboard live; room data still placeholder", "Supabase RLS enforced per staff role"],
     },
   },
 };

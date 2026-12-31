@@ -61,8 +61,26 @@
   border-color: var(--ink);
 }
 
-@media (max-width: 52rem) {
+/* phones: links drop to a second row under the mark and toggles */
+@media (max-width: 40rem) {
+  .shell {
+    flex-wrap: wrap;
+    row-gap: 0.3rem;
+    padding-bottom: 0.3rem;
+  }
+  .mark {
+    margin-right: auto;
+  }
+  .right {
+    display: contents;
+  }
   .links {
-    display: none;
+    order: 1;
+    width: 100%;
+    justify-content: space-between;
+    text-transform: uppercase;
+  }
+  .links a {
+    padding: 0.5rem 0;
   }
 }

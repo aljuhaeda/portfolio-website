@@ -4,7 +4,7 @@ export const en = {
 
   hero: {
     loader: "recompiling the reworks",
-    eyebrow: "Data & ML Engineer — Bogor, Indonesia",
+    eyebrow: "Data Analyst · Junior ML — Bogor, Indonesia",
     line1: "I check",
     line2: "the number",
     line3: "before the demo.",
@@ -53,9 +53,11 @@ export const en = {
   },
 
   hire: {
-    kicker: "Open to data & ML roles",
+    kicker: "Open to data analyst & junior ML roles",
     line: "If you want someone who checks the number before the demo — let's talk.",
     button: "Email me",
+    cv: "Download CV",
+    cvFile: "/cv/Zul_CV_ENG.pdf",
   },
 
   work: { title: "Work", intro: "Every project, and what changed." },

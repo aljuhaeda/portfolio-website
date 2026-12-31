@@ -37,7 +37,7 @@ export const metadata: Metadata = {
     template: `%s — ${person.name}`,
   },
   description:
-    "Data and ML engineer in Bogor, Indonesia. Published NLP research and eight projects, each revisited until the reported number was honest.",
+    "Data analyst and junior ML engineer in Bogor, Indonesia. Published NLP research and eight projects, each revisited until the reported number was honest.",
   openGraph: {
     type: "website",
     locale: "en",
