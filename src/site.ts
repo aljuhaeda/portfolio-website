@@ -10,6 +10,7 @@ type Site = {
   ui: Record<string, Two>;
   hero: { say: Two[] };
   work: { h: Two; p: Two };
+  more: { h: Two; apps: { name: string; line: Two; src: string }[] };
   about: { name: Two; p: Two[]; paper: Two };
   cv: { role: string; place: string; sum: Two; pdf: Two; exp: [Two, string, Two, Two[]][]; edu: [Two, string, Two]; skills: string };
 };

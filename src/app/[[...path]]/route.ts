@@ -20,7 +20,7 @@ function page(path: string): { title: string; about: string; img?: string; text:
       text: p(`${project.kind[0]}. ${project.line[0]}`) + project.body.map(([head, body]) => h(head[0]) + p(body[0])).join("") + h("Now") + p(project.now[1][0]) + project.links.map(([k, u]) => `<p>${a(u, S.ui[k][0])}</p>`).join(""),
     };
   const list = `<ul>${S.projects.map((x) => `<li>${a(`/work/${x.slug}`, x.name)}: ${esc(x.kind[0])}</li>`).join("")}</ul>`;
-  if (path === "work") return { title: "Work", about: S.work.p[0], text: p(S.work.p[0]) + list };
+  if (path === "work") return { title: "Work", about: S.work.p[0], text: p(S.work.p[0]) + list + h(S.more.h[0]) + S.more.apps.map((x) => `<p>${a(x.src, x.name)}: ${esc(x.line[0])}</p>`).join("") };
   if (path === "about") return { title: S.about.name[0], about: S.about.p[0][0], text: S.about.p.map((x) => p(x[0])).join("") + p(S.about.paper[0]) };
   if (path === "cv") {
     const { role, place, sum, exp, edu, skills } = S.cv;

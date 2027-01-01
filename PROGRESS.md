@@ -9,6 +9,8 @@ resolves as the underlying Vercel deployment URL).
 one static HTML page per address). Entries below dated before that describe earlier designs.
 
 ## Done
+- **Two apps added to /work (2027-01-01).** OSIS e-vote and cileupTrip, below the street's eight projects, with a picture
+  and a link to their public code. They have no building on the street: there is no claim to check on them.
 - **CV PDFs match the site's figures (2027-01-01).** BreastInsight version 2 (85% malignant recall,
   77% accuracy, 5-fold cross-validation) and IndoBERT 88 to 90% over two runs, both languages.
 - **Rain street replaces the "Recompiled" design (2027-01-01).** Zul picked it out of four first
@@ -199,7 +201,6 @@ site code changed.
 
 ## Next up
 - 2026-10-10, shipped (`704f7ca`, `main` == `origin/main`): (1) project cards show "free hosting: may take ~30 s to wake" (EN/ID) next to Streamlit demo links, `ProjectRow.tsx` + i18n; (2) `.github/workflows/wake-streamlit.yml` runs `.github/scripts/wake_streamlit.py` every 6 h and clicks "Yes, get this app back up!" on the 4 Streamlit demos (audit F4). As of 2026-11-03 `gh run list` shows 83 runs since 2026-10-10 (82 scheduled, 1 manual `workflow_dispatch`), all successful. GitHub pauses scheduled runs after 60 days with no repo activity.
-- Candidates (2026-11-03): a school-evote case study after the 18 Nov election (sanitized: no names, PINs or minors' data) and a short cileupTrip one.
 - Candidate: a ninth building, an SQL analysis of real Bogor rain data (the street has no data-analysis project yet).
 
 ## Verification log (continued)

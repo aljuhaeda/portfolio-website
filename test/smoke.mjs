@@ -14,6 +14,7 @@ test("8 projects, each with a preview picture, proof links and text in both lang
     assert.ok(p.proof[1].length, p.slug);
     for (const pair of [p.kind, p.line, p.sign, p.puddle, ...p.now, ...p.body.flat()]) assert.ok(pair.length === 2 && pair.every(Boolean), `${p.slug}: ${pair}`);
   }
+  for (const pair of [S.more.h, S.more.p, ...S.more.apps.flatMap((x) => [x.alt, x.line])]) assert.ok(pair.length === 2 && pair.every(Boolean), `more: ${pair}`);
 });
 
 test("the umbrella still shows what the shipped model does: 25 of 44 caught, 37 false alarms", () => {
