@@ -89,7 +89,7 @@ one static HTML page per address). Entries below dated before that describe earl
     new headline's line breaks in a real browser or on a phone.
 
 ## In progress
-- 2027-01-01 (not pushed yet): security headers in `next.config.ts` (X-Frame-Options DENY, nosniff, Referrer-Policy `same-origin`), seen with `curl -I` on a local production build.
+- 2027-01-01 (live, headers seen on the real URL): security headers in `next.config.ts` (X-Frame-Options DENY, nosniff, Referrer-Policy `same-origin`), seen with `curl -I` on a local production build.
 - Nothing currently active.
 
 ## Done (continued)
