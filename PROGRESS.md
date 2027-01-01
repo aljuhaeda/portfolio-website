@@ -89,6 +89,7 @@ one static HTML page per address). Entries below dated before that describe earl
     new headline's line breaks in a real browser or on a phone.
 
 ## In progress
+- 2027-01-01 (not pushed yet): security headers in `next.config.ts` (X-Frame-Options DENY, nosniff, Referrer-Policy `same-origin`), seen with `curl -I` on a local production build.
 - Nothing currently active.
 
 ## Done (continued)
@@ -191,7 +192,7 @@ site code changed.
 - Not tested on a real phone or in a genuinely old browser (both only imitated), and the rain
   sound was never checked by ear.
 - On a laptop without a graphics card the first screen runs at about 20 frames a second.
-- The CV PDFs in `public/cv/` are made by hand from masters outside this repo, with the phone
+- The CV PDFs in `public/cv/` are made by a script (`sync_cv.py`) from masters outside this repo, with the phone
   number removed. Never copy a master in directly: it has the number, and this repo is public.
 - The browser checks (Playwright) are not in the repo; `npm test` only covers data, files and
   old addresses.
